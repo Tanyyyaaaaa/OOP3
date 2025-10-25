@@ -1,0 +1,31 @@
+#pragma once
+#include <cmath>
+#include <iostream>
+#include <memory>
+#include "figure.h"
+
+class Square : public Figure {
+    private:
+        Point* points_;
+        size_t size_;
+    protected:
+        double area() const override;
+
+    public:
+        Square();
+        Square(const Point& point1, const Point& point2, const Point& point3, const Point& point4);
+        Square(const Square& other);
+
+        Point geometricCenter() const override;
+        operator double() const override;
+
+        void print(std::ostream& ostream) const override;
+        void read(std::istream& istream) override;
+
+        Square& operator=(const Square& other);
+        Square& operator=(Square&& other) noexcept;
+
+        bool operator==(const Figure& other) const override;
+        bool operator==(const Square& other) const;
+        std::unique_ptr<Figure> clone() const override;
+};
